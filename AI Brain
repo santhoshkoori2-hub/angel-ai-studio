@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <title>ANGEL AI MOVIE STUDIO</title>
+    <script src="https://js.puter.com/v2/"></script>
+    <style>
+        body { background: #000; color: #00ffcc; font-family: 'Courier New', monospace; text-align: center; padding: 50px; }
+        .studio-card { border: 2px solid #00ffcc; padding: 40px; border-radius: 25px; box-shadow: 0 0 30px #00ffcc; display: inline-block; background: #0d1117; }
+        .btn { background: #00ffcc; color: #000; padding: 20px 40px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 20px; margin-top: 25px; transition: 0.3s; }
+        .btn:hover { background: #fff; box-shadow: 0 0 20px #fff; }
+        #counter { font-size: 50px; margin: 20px; font-weight: bold; }
+        #log { color: #888; font-size: 12px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="studio-card">
+        <h1>ANGEL AI NEURAL STUDIO</h1>
+        <p>மூளையை மறந்துவிடவில்லை... இயக்கத்திற்குத் தயார்!</p>
+        <div id="counter">0 / 600</div>
+        <button class="btn" onclick="wakeTheAI()">INITIALIZE CINEMA PROJECT</button>
+        <div id="log">STATUS: WAITING FOR BRAIN INITIALIZATION...</div>
+    </div>
+
+<script>
+async function wakeTheAI() {
+    const log = document.getElementById('log');
+    const counter = document.getElementById('counter');
+    
+    try {
+        log.innerText = "STATUS: CONNECTING TO NEURAL CLOUD...";
+        
+        // Puter Cloud லாகின் மற்றும் ஸ்டோரேஜ் செட்டப்
+        await puter.fs.mkdir('My_Cinema_Project').catch(()=>{});
+        
+        log.innerText = "STATUS: BRAIN ACTIVE. GENERATING FRAMES...";
+        
+        for (let i = 1; i <= 600; i++) {
+            // AI படங்களை உருவாக்கும் மூளை பகுதி
+            const image = await puter.ai.txt2img(`Cinematic masterpiece, highly detailed sci-fi scene, frame ${i}, 8k ultra hd`);
+            
+            // கிளவுடில் கோப்பைச் சேமித்தல்
+            await puter.fs.write(`My_Cinema_Project/frame_${i}.png`, image);
+            
+            // திரையில் காட்டுதல்
+            counter.innerText = i + " / 600";
+            
+            // 100 படங்களுக்கு ஒருமுறை பாதுகாப்பாக டவுன்லோட் செய்தல்
+            if (i % 100 === 0) {
+                const zip = await puter.fs.zip('My_Cinema_Project', `Cinema_Batch_${i/100}.zip`);
+                await puter.fs.download(zip);
+                log.innerText = `STATUS: BATCH ${i/100} SAVED TO GALLERY!`;
+            }
+        }
+        log.innerText = "STATUS: ALL 600 FRAMES GENERATED SUCCESSFULLY!";
+        alert("வாழ்த்துகள்! உங்கள் 3 மணிநேர சினிமா தயாராகிவிட்டது.");
+    } catch (error) {
+        log.style.color = "red";
+        log.innerText = "ERROR: " + error.message + " (Pop-up விண்டோவை அனுமதித்து லாகின் செய்யவும்!)";
+    }
+}
+</script>
+</body>
+</html>
